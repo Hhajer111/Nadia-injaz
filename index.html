@@ -54,7 +54,7 @@ footer{display:flex;gap:10px;justify-content:center;align-items:center;padding:1
 <script>
 {
 const N=87,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const src=i=>'p/p-'+String(i).padStart(2,'0')+'.jpg';
+const src=i=>'p-'+String(i).padStart(2,'0')+'.jpg';
 const S=[["الغلاف",1,"#f59e0b"],["المقدمة",2,"#db2777"],["المحتويات",3,"#6d28d9"],["التخطيط والتنظيم",4,"#1f6f8b"],["الاجتماعات",29,"#a07a2c"],["الإشراف الصفي",38,"#7a2e3a"],["الإنماء المهني",41,"#2e7d5b"],["المبادرات",50,"#4a4e9c"],["المتابعة",55,"#b5603a"],["الاختبارات التشخيصية",64,"#2c6e9e"],["تحليل النتائج",71,"#6b4f8a"]];
 const secs=document.getElementById('secs');
 secs.innerHTML=S.map(s=>`<button data-p="${s[1]}"><i style="background:${s[2]}"></i>${s[0]}</button>`).join('');
@@ -74,6 +74,7 @@ try{
   const [w,h]=size();
   pf=new St.PageFlip(document.getElementById('book'),{width:w,height:h,size:'fixed',showCover:true,maxShadowOpacity:.4,mobileScrollSupport:false,usePortrait:true,startPage:N-1,flippingTime:700});
   pf.loadFromImages(urls);
+  setTimeout(()=>{if(document.getElementById('load')){try{pf.destroy()}catch(e){}pf=null;document.getElementById('book').remove();fallback()}},12000);
   pf.on('init',()=>{document.getElementById('load').remove();pf.turnToPage(N-1);show(1)});
   pf.on('flip',e=>show(N-e.data));
   window.goPage=p=>{p=Math.max(1,Math.min(N,p));pf.flip(N-p);show(p)};
