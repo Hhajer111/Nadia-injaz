@@ -4,101 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ملف إنجاز المعلمة الأولى – نادية الشبلية</title>
-<meta name="claude:search" content="كتاب إلكتروني تفاعلي تُقلَّب صفحاته لملف إنجاز المعلمة الأولى في المجال الثاني (الرياضيات والعلوم) للفصل الدراسي الأول. يقلّب القارئ الصفحات من اليمين إلى اليسار، ويقفز إلى أقسام الملف، ويكبّر أي صفحة لقراءتها. يشبه الكتب الرقمية مثل Heyzine وFlipbook.">
+<meta name="claude:search" content="كتاب إلكتروني لملف إنجاز المعلمة الأولى في المجال الثاني (الرياضيات والعلوم) للفصل الدراسي الأول. تُعرض صفحة واحدة كبيرة في كل مرة، ويقلّب القارئ بالأزرار أو بالسحب، ويقفز إلى الأقسام ويكبّر الصفحة.">
 <style>
-:root{--bg:#1e1b4b;--ink:#fff;--acc:#f59e0b;--soft:rgba(255,255,255,.12)}
+:root{--bg:#1e1b4b;--acc:#f59e0b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Times New Roman",Times,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-button{font:inherit;color:inherit;background:var(--soft);border:1px solid rgba(255,255,255,.25);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.4 "Times New Roman",Times,serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
 button:hover{background:rgba(255,255,255,.22)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;justify-content:space-between;flex-wrap:wrap}
+header a{color:#fde68a;text-decoration:none;font-size:15px}
+header h1{font-size:17px;margin:0}header h1 span{color:var(--acc)}
+#cnt{font-size:15px;opacity:.9}
+#secs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:thin;flex:none}
+#secs button{flex:none;font-size:14px;min-height:36px;padding:0 12px}
+#secs button.on{background:#fff;color:#1e1b4b}
+#secs i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+main{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:pan-y}
+#pg{display:block;background:#fff;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:zoom-in;transition:transform .35s ease,opacity .35s ease}
+#pg.outL{transform:translateX(-40px) rotateY(12deg);opacity:0}#pg.outR{transform:translateX(40px) rotateY(-12deg);opacity:0}
+.side{position:absolute;top:0;bottom:0;width:22%;border:0;border-radius:0;background:transparent;font-size:0}
+.side:hover{background:linear-gradient(90deg,rgba(255,255,255,.06),transparent)}
+#sn{left:0}#sp{right:0}
+footer{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 10px 12px;flex:none}
+#zoom{position:fixed;inset:0;background:rgba(10,8,30,.97);display:none;flex-direction:column;z-index:9}
+#zoom .bar{display:flex;gap:10px;justify-content:space-between;padding:10px 14px}
+#zoom .sc{flex:1;overflow:auto}
+#zoom img{display:block;margin:0 auto;width:min(100%,1100px);background:#fff}
+#zoom.big img{width:220%;max-width:none}
+@media(max-width:600px){header h1{font-size:14px}footer button{padding:0 12px;font-size:15px}}
 </style>
 </head>
 <body>
-<style>
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap;justify-content:space-between}
-header h1{font-size:20px;margin:0;font-weight:bold}
-header h1 span{color:var(--acc)}
-#secs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:thin}
-#secs button{flex:none;font-size:15px;min-height:38px;padding:0 12px}
-#secs i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
-</style>
-<header><a href="index.html" style="color:#fde68a;text-decoration:none;font-size:16px">→ العودة إلى الموقع</a><h1>ملف إنجاز <span>المعلمة الأولى</span> · نادية عبدالله الشبلية</h1><span id="cnt" aria-live="polite"></span></header>
+<header><a href="index.html">→ العودة إلى الموقع</a><h1>ملف إنجاز <span>المعلمة الأولى</span> · نادية عبدالله الشبلية</h1><span id="cnt" aria-live="polite"></span></header>
 <nav id="secs" aria-label="أقسام الملف"></nav>
-
-<style>
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 12px;position:relative}
-#book{margin:auto}
-#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.85}
-#fallback{display:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:100%}
-#fallback img{scroll-snap-align:center;height:78vh;flex:none;border-radius:4px}
-#fallback.v{flex-direction:column;align-items:center;overflow:visible;scroll-snap-type:none}
-#fallback.v img{width:100%;max-width:900px;height:auto;aspect-ratio:595/842;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-@media(max-width:760px){main{padding:6px 4px}header{padding:8px 10px}header h1{font-size:16px}footer{position:sticky;bottom:0;background:var(--bg);padding:8px}}
-</style>
-<main><div id="load">جارٍ تجهيز الكتاب…</div><div id="book"></div><div id="fallback"></div></main>
-
-<style>
-footer{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 16px 18px;flex-wrap:wrap}
-#zoom{position:fixed;inset:0;background:rgba(10,8,30,.96);display:none;flex-direction:column;z-index:9}
-#zoom .bar{display:flex;gap:10px;justify-content:space-between;padding:10px 14px}
-#zoom .sc{flex:1;overflow:auto}
-#zoom img{display:block;margin:0 auto;width:min(100%,1100px)}
-#zoom.big img{width:220%;max-width:none}
-</style>
-<footer>
-<button id="nx" aria-label="الصفحة التالية">→ التالية</button>
-<button id="zm">🔍 تكبير الصفحة</button>
-<button id="pv" aria-label="الصفحة السابقة">السابقة ←</button>
-</footer>
+<main id="stage"><img id="pg" alt=""><button class="side" id="sp" aria-label="الصفحة السابقة">السابقة</button><button class="side" id="sn" aria-label="الصفحة التالية">التالية</button></main>
+<footer><button id="pv">→ السابقة</button><button id="zm">🔍 تكبير</button><button id="nx">التالية ←</button></footer>
 <div id="zoom" role="dialog" aria-label="تكبير الصفحة"><div class="bar"><button id="zx">✕ إغلاق</button><button id="zz">تكبير أكثر</button></div><div class="sc"><img id="zi" alt=""></div></div>
-
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
 const N=151,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const src=i=>'p-'+String(i).padStart(3,'0')+'.jpg';
 const S=[["الغلاف",1,"#f59e0b"],["المقدمة",2,"#db2777"],["المحتويات",3,"#6d28d9"],["التخطيط والتنظيم",4,"#1f6f8b"],["الاجتماعات",29,"#a07a2c"],["الإشراف الصفي",38,"#7a2e3a"],["الإنماء المهني",42,"#2e7d5b"],["المبادرات",53,"#4a4e9c"],["المتابعة",58,"#b5603a"],["جولات التعلّم",67,"#0f766e"],["التقويم والأسئلة القصيرة",85,"#be185d"],["الاختبارات التشخيصية",128,"#2c6e9e"],["تحليل النتائج",135,"#6b4f8a"]];
-const secs=document.getElementById('secs');
-secs.innerHTML=S.map(s=>`<button data-p="${s[1]}"><i style="background:${s[2]}"></i>${s[0]}</button>`).join('');
-const cnt=document.getElementById('cnt');
-let pf=null,cur=1;
-const show=p=>{cur=p;cnt.textContent='صفحة '+ar(p)+' من '+ar(N)};
-const urls=[];for(let i=N;i>=1;i--)urls.push(src(i)); // reversed for right-to-left
-function fallback(){
-  const f=document.getElementById('fallback');f.style.display='flex';document.getElementById('load').remove();
-  f.innerHTML=Array.from({length:N},(_,i)=>`<img loading="lazy" id="f${i+1}" src="${src(i+1)}" alt="صفحة ${i+1}">`).join('');
-  const go=p=>{p=Math.max(1,Math.min(N,p));document.getElementById('f'+p).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show(p)};
-  window.goPage=go;show(1);
-}
-function size(){const W=window.innerWidth-24;let w=Math.round(Math.max(320,window.innerHeight-190)*595/842);w=Math.min(w,Math.floor(W/2));return[w,Math.round(w*842/595)]}
-function vlist(){
-  const f=document.getElementById('fallback');f.className='v';f.style.display='flex';const l=document.getElementById('load');if(l)l.remove();
-  f.innerHTML=Array.from({length:N},(_,i)=>`<img loading="lazy" id="f${i+1}" data-p="${i+1}" src="${src(i+1)}" alt="صفحة ${i+1}">`).join('');
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.p)})},{rootMargin:'-45% 0px -45% 0px'});
-  f.querySelectorAll('img').forEach(im=>io.observe(im));
-  f.onclick=e=>{const im=e.target.closest('img');if(im){show(+im.dataset.p);document.getElementById('zm').click()}};
-  window.goPage=p=>{p=Math.max(1,Math.min(N,p));document.getElementById('f'+p).scrollIntoView({behavior:'smooth',block:'start'});show(p)};
-  show(1);
-}
-const MOB=window.innerWidth<760;
-if(MOB){document.getElementById('book').remove();vlist()}else try{
-  if(!window.St)throw 0;
-  const [w,h]=size();
-  pf=new St.PageFlip(document.getElementById('book'),{width:w,height:h,size:'fixed',showCover:true,maxShadowOpacity:.4,mobileScrollSupport:false,usePortrait:true,startPage:N-1,flippingTime:700});
-  pf.loadFromImages(urls);
-  setTimeout(()=>{if(document.getElementById('load')){try{pf.destroy()}catch(e){}pf=null;document.getElementById('book').remove();fallback()}},12000);
-  pf.on('init',()=>{document.getElementById('load').remove();pf.turnToPage(N-1);show(1)});
-  pf.on('flip',e=>show(N-e.data));
-  window.goPage=p=>{p=Math.max(1,Math.min(N,p));pf.flip(N-p);show(p)};
-}catch(e){fallback()}
-document.getElementById('nx').onclick=()=>pf?pf.flipPrev():goPage(cur+1);
-if(MOB){document.getElementById('nx').textContent='↓ التالية';document.getElementById('pv').textContent='↑ السابقة'}
-document.getElementById('pv').onclick=()=>pf?pf.flipNext():goPage(cur-1);
-secs.onclick=e=>{const b=e.target.closest('button');if(b)goPage(+b.dataset.p)};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('nx').click();if(e.key==='ArrowRight')document.getElementById('pv').click();if(e.key==='Escape')zx.click()});
+const secs=document.getElementById('secs'),pg=document.getElementById('pg'),stage=document.getElementById('stage'),cnt=document.getElementById('cnt');
+secs.innerHTML=S.map((s,i)=>`<button data-p="${s[1]}" data-i="${i}"><i style="background:${s[2]}"></i>${s[0]}</button>`).join('');
+let cur=1,busy=false;
+function fit(){const W=stage.clientWidth-12,H=stage.clientHeight-12;let w=Math.min(W,H*595/842);pg.style.width=Math.floor(w)+'px';pg.style.height=Math.floor(w*842/595)+'px'}
+function mark(){cnt.textContent='صفحة '+ar(cur)+' من '+ar(N);let k=0;S.forEach((s,i)=>{if(cur>=s[1])k=i});secs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+  const b=secs.children[k];if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});
+  [cur+1,cur+2,cur-1].forEach(p=>{if(p>=1&&p<=N){const im=new Image();im.src=src(p)}})}
+function go(p,dir){p=Math.max(1,Math.min(N,p));if(p===cur&&pg.src)return;if(busy)return;busy=true;
+  const out=dir>0?'outL':'outR';pg.classList.add(out);
+  const im=new Image();im.onload=im.onerror=()=>{setTimeout(()=>{cur=p;pg.src=src(p);pg.alt='صفحة '+p;pg.classList.remove(out);mark();busy=false},180)};im.src=src(p)}
+pg.src=src(1);pg.alt='صفحة 1';mark();fit();window.addEventListener('resize',fit);
+const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
+document.getElementById('nx').onclick=next;document.getElementById('sn').onclick=next;
+document.getElementById('pv').onclick=prev;document.getElementById('sp').onclick=prev;
+secs.onclick=e=>{const b=e.target.closest('button');if(b){const p=+b.dataset.p;go(p,p>cur?1:-1)}};
+document.addEventListener('keydown',e=>{if(zoom.style.display==='flex'){if(e.key==='Escape')zx.click();return}if(e.key==='ArrowLeft')next();if(e.key==='ArrowRight')prev()});
+let x0=null;stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){dx>0?next():prev()}});
 const zoom=document.getElementById('zoom'),zi=document.getElementById('zi'),zx=document.getElementById('zx');
-document.getElementById('zm').onclick=()=>{zi.src=src(cur);zi.alt='صفحة '+cur;zoom.classList.remove('big');zoom.style.display='flex'};
+const openZ=()=>{zi.src=src(cur);zi.alt='صفحة '+cur;zoom.classList.remove('big');zoom.style.display='flex'};
+document.getElementById('zm').onclick=openZ;pg.onclick=openZ;
 zx.onclick=()=>zoom.style.display='none';
 document.getElementById('zz').onclick=()=>zoom.classList.toggle('big');
 }
