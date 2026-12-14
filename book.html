@@ -32,6 +32,9 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 1
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.85}
 #fallback{display:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:100%}
 #fallback img{scroll-snap-align:center;height:78vh;flex:none;border-radius:4px}
+#fallback.v{flex-direction:column;align-items:center;overflow:visible;scroll-snap-type:none}
+#fallback.v img{width:100%;max-width:900px;height:auto;aspect-ratio:595/842;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@media(max-width:760px){main{padding:6px 4px}header{padding:8px 10px}header h1{font-size:16px}footer{position:sticky;bottom:0;background:var(--bg);padding:8px}}
 </style>
 <main><div id="load">جارٍ تجهيز الكتاب…</div><div id="book"></div><div id="fallback"></div></main>
 
@@ -68,8 +71,18 @@ function fallback(){
   const go=p=>{p=Math.max(1,Math.min(N,p));document.getElementById('f'+p).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show(p)};
   window.goPage=go;show(1);
 }
-function size(){const h=Math.max(320,window.innerHeight-190),w=Math.round(h*595/842);return[w,h]}
-try{
+function size(){const W=window.innerWidth-24;let w=Math.round(Math.max(320,window.innerHeight-190)*595/842);w=Math.min(w,Math.floor(W/2));return[w,Math.round(w*842/595)]}
+function vlist(){
+  const f=document.getElementById('fallback');f.className='v';f.style.display='flex';const l=document.getElementById('load');if(l)l.remove();
+  f.innerHTML=Array.from({length:N},(_,i)=>`<img loading="lazy" id="f${i+1}" data-p="${i+1}" src="${src(i+1)}" alt="صفحة ${i+1}">`).join('');
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.p)})},{rootMargin:'-45% 0px -45% 0px'});
+  f.querySelectorAll('img').forEach(im=>io.observe(im));
+  f.onclick=e=>{const im=e.target.closest('img');if(im){show(+im.dataset.p);document.getElementById('zm').click()}};
+  window.goPage=p=>{p=Math.max(1,Math.min(N,p));document.getElementById('f'+p).scrollIntoView({behavior:'smooth',block:'start'});show(p)};
+  show(1);
+}
+const MOB=window.innerWidth<760;
+if(MOB){document.getElementById('book').remove();vlist()}else try{
   if(!window.St)throw 0;
   const [w,h]=size();
   pf=new St.PageFlip(document.getElementById('book'),{width:w,height:h,size:'fixed',showCover:true,maxShadowOpacity:.4,mobileScrollSupport:false,usePortrait:true,startPage:N-1,flippingTime:700});
@@ -80,6 +93,7 @@ try{
   window.goPage=p=>{p=Math.max(1,Math.min(N,p));pf.flip(N-p);show(p)};
 }catch(e){fallback()}
 document.getElementById('nx').onclick=()=>pf?pf.flipPrev():goPage(cur+1);
+if(MOB){document.getElementById('nx').textContent='↓ التالية';document.getElementById('pv').textContent='↑ السابقة'}
 document.getElementById('pv').onclick=()=>pf?pf.flipNext():goPage(cur-1);
 secs.onclick=e=>{const b=e.target.closest('button');if(b)goPage(+b.dataset.p)};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('nx').click();if(e.key==='ArrowRight')document.getElementById('pv').click();if(e.key==='Escape')zx.click()});
