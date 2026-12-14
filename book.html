@@ -53,9 +53,9 @@ footer{display:flex;gap:10px;justify-content:center;align-items:center;padding:1
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
-const N=144,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const N=151,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const src=i=>'p-'+String(i).padStart(3,'0')+'.jpg';
-const S=[["الغلاف",1,"#f59e0b"],["المقدمة",2,"#db2777"],["المحتويات",3,"#6d28d9"],["التخطيط والتنظيم",4,"#1f6f8b"],["الاجتماعات",29,"#a07a2c"],["الإشراف الصفي",38,"#7a2e3a"],["الإنماء المهني",42,"#2e7d5b"],["المبادرات",53,"#4a4e9c"],["المتابعة",58,"#b5603a"],["جولات التعلّم",67,"#0f766e"],["التقويم والأسئلة القصيرة",85,"#be185d"],["الاختبارات التشخيصية",121,"#2c6e9e"],["تحليل النتائج",128,"#6b4f8a"]];
+const S=[["الغلاف",1,"#f59e0b"],["المقدمة",2,"#db2777"],["المحتويات",3,"#6d28d9"],["التخطيط والتنظيم",4,"#1f6f8b"],["الاجتماعات",29,"#a07a2c"],["الإشراف الصفي",38,"#7a2e3a"],["الإنماء المهني",42,"#2e7d5b"],["المبادرات",53,"#4a4e9c"],["المتابعة",58,"#b5603a"],["جولات التعلّم",67,"#0f766e"],["التقويم والأسئلة القصيرة",85,"#be185d"],["الاختبارات التشخيصية",128,"#2c6e9e"],["تحليل النتائج",135,"#6b4f8a"]];
 const secs=document.getElementById('secs');
 secs.innerHTML=S.map(s=>`<button data-p="${s[1]}"><i style="background:${s[2]}"></i>${s[0]}</button>`).join('');
 const cnt=document.getElementById('cnt');
