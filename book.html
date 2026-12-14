@@ -45,19 +45,21 @@ footer{display:flex;gap:8px;justify-content:center;align-items:center;padding:8p
 <script>
 {
 const N=151,ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const src=i=>'p-'+String(i).padStart(3,'0')+'.jpg';
+const src=i=>'p-'+String(i).padStart(3,'0')+'.jpg?v=3';
 const S=[["الغلاف",1,"#f59e0b"],["المقدمة",2,"#db2777"],["المحتويات",3,"#6d28d9"],["التخطيط والتنظيم",4,"#1f6f8b"],["الاجتماعات",29,"#a07a2c"],["الإشراف الصفي",38,"#7a2e3a"],["الإنماء المهني",42,"#2e7d5b"],["المبادرات",53,"#4a4e9c"],["المتابعة",58,"#b5603a"],["جولات التعلّم",67,"#0f766e"],["التقويم والأسئلة القصيرة",85,"#be185d"],["الاختبارات التشخيصية",128,"#2c6e9e"],["تحليل النتائج",135,"#6b4f8a"]];
 const secs=document.getElementById('secs'),pg=document.getElementById('pg'),stage=document.getElementById('stage'),cnt=document.getElementById('cnt');
 secs.innerHTML=S.map((s,i)=>`<button data-p="${s[1]}" data-i="${i}"><i style="background:${s[2]}"></i>${s[0]}</button>`).join('');
 let cur=1,busy=false;
-function fit(){const W=stage.clientWidth-12,H=stage.clientHeight-12;let w=Math.min(W,H*595/842);pg.style.width=Math.floor(w)+'px';pg.style.height=Math.floor(w*842/595)+'px'}
+function fit(){const r=(pg.naturalWidth&&pg.naturalHeight)?pg.naturalWidth/pg.naturalHeight:595/842;const W=stage.clientWidth-12,H=stage.clientHeight-12;let w=Math.min(W,H*r);pg.style.width=Math.floor(w)+'px';pg.style.height=Math.floor(w/r)+'px'}
+pg.addEventListener('load',()=>fit());
 function mark(){cnt.textContent='صفحة '+ar(cur)+' من '+ar(N);let k=0;S.forEach((s,i)=>{if(cur>=s[1])k=i});secs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
   const b=secs.children[k];if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});
   [cur+1,cur+2,cur-1].forEach(p=>{if(p>=1&&p<=N){const im=new Image();im.src=src(p)}})}
 function go(p,dir){p=Math.max(1,Math.min(N,p));if(p===cur&&pg.src)return;if(busy)return;busy=true;
   const out=dir>0?'outL':'outR';pg.classList.add(out);
   const im=new Image();im.onload=im.onerror=()=>{setTimeout(()=>{cur=p;pg.src=src(p);pg.alt='صفحة '+p;pg.classList.remove(out);mark();busy=false},180)};im.src=src(p)}
-pg.src=src(1);pg.alt='صفحة 1';mark();fit();window.addEventListener('resize',fit);
+{const h=/^#p(\d+)$/.exec(location.hash);if(h)cur=Math.max(1,Math.min(N,+h[1]))}
+pg.src=src(cur);pg.alt='صفحة '+cur;mark();fit();window.addEventListener('resize',fit);
 const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
 document.getElementById('nx').onclick=next;document.getElementById('sn').onclick=next;
 document.getElementById('pv').onclick=prev;document.getElementById('sp').onclick=prev;
